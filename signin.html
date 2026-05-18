@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="style.css">
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer" />
+  <title>Sign In</title>
+  <style>
+    /* Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Container */
+.container{
+    width:90%;
+    margin:auto;
+}
+
+/* Top header */
+.top_txt{
+    background:#000;
+    color:#fff;
+    padding:8px 0;
+    font-size:14px;
+}
+
+.head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.sing_in_up a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:15px;
+    font-weight:bold;
+}
+
+.sing_in_up a:hover{
+    text-decoration:underline;
+}
+
+/* Navbar */
+.section-navbar{
+    border-bottom:1px solid #ddd;
+}
+
+.section-navbar .container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+}
+
+.logo{
+    max-width:300px;
+}
+
+/* Navigation menu */
+.navbar ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+.navbar a{
+    text-decoration:none;
+    color:#333;
+    font-size:16px;
+    font-weight:500;
+}
+
+.navbar a:hover{
+    color:#ff6b6b;
+}
+
+/* Cart icon */
+.add-to-cart-button i{
+    font-size:18px;
+}
+
+/* ===== Sign In Form ===== */
+
+body{
+    background:#f5f5f5;
+}
+
+h2{
+    text-align:center;
+    margin-top:40px;
+}
+
+/* Form box */
+#signinForm{
+    width:350px;
+    margin:30px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Inputs */
+#signinForm input{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:14px;
+}
+
+/* Button */
+#signinForm button{
+    width:100%;
+    padding:10px;
+    margin-top:15px;
+    background:#ff6b6b;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+#signinForm button:hover{
+    background:#ff4040;
+}
+  </style>
+</head>
+<body>
+  <header class="section-navbar">
+      <section class="top_txt">
+        <div class="head container">
+          <div class="head_txt">
+            <p>Free shipping, 30-day return or refund guarantee.</p>
+          </div>
+          <div class="sing_in_up">
+            <a href="signin.html">SIGN IN</a>
+            <a href="signup.html">SIGN UP</a>
+          </div>
+        </div>
+      </section>
+      <div class="container">
+        <div class="navbar-brand">
+          <a href="index.html">
+            <img
+              src="./images/log.png"
+              alt="thapa eCommerce logo"
+              class="logo"
+              width="90%"
+              height="auto"
+            />
+          </a>
+        </div>
+
+        <nav class="navbar">
+          <ul>
+            <li class="nav-item">
+              <a href="/" class="nav-link">Home</a>
+            </li>
+            <li class="nav-item">
+              <a href="about.html" class="nav-link">about</a>
+            </li>
+            <li class="nav-item">
+              <a href="products.html" class="nav-link">products</a>
+            </li>
+            <li class="nav-item">
+              <a href="contact.html" class="nav-link">contact</a>
+            </li>
+            <li class="nav-item">
+              <a
+                href="addToCart.html"
+                class="nav-link add-to-cart-button"
+                id="cartValue"
+              >
+                <i class="fa-solid fa-cart-shopping">0</i>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+<h2>Sign In</h2>
+
+<form id="signinForm">
+  <input type="email" id="email" placeholder="Enter Email" required><br><br>
+  <input type="password" id="password" placeholder="Enter Password" required><br><br>
+
+  <button type="submit">Sign In</button>
+</form>
+
+<script>
+
+document.getElementById("signinForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let email = document.getElementById("email").value;
+let password = document.getElementById("password").value;
+
+let storedUser = JSON.parse(localStorage.getItem("user"));
+
+if(storedUser && email === storedUser.email && password === storedUser.password){
+
+alert("Login Successful");
+
+window.location.href = "index.html";
+
+}else{
+
+alert("Invalid Email or Password");
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

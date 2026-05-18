@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sign Up</title>
+<link rel="stylesheet" href="style.css">
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer" />
+<style>
+  /* ===== Reset ===== */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+/* ===== Container ===== */
+.container{
+width:90%;
+margin:auto;
+}
+
+/* ===== Top Header ===== */
+.top_txt{
+background:#000;
+color:#fff;
+padding:8px 0;
+font-size:14px;
+}
+
+.head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.sing_in_up a{
+color:#fff;
+text-decoration:none;
+margin-left:15px;
+font-weight:bold;
+}
+
+.sing_in_up a:hover{
+text-decoration:underline;
+}
+
+/* ===== Navbar ===== */
+.section-navbar{
+border-bottom:1px solid #ddd;
+}
+
+.section-navbar .container{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 0;
+}
+
+.logo{
+max-width:300px;
+}
+
+/* Navigation */
+.navbar ul{
+list-style:none;
+display:flex;
+gap:25px;
+}
+
+.navbar a{
+text-decoration:none;
+color:#333;
+font-size:16px;
+font-weight:500;
+}
+
+.navbar a:hover{
+color:#ff6b6b;
+}
+
+/* ===== Page Background ===== */
+body{
+background:#f5f5f5;
+}
+
+/* ===== Sign Up Form ===== */
+.form-container{
+width:350px;
+margin:60px auto;
+background:#fff;
+padding:30px;
+border-radius:8px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.form-container h2{
+margin-bottom:20px;
+}
+
+/* Inputs */
+.form-container input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:14px;
+}
+
+/* Button */
+.form-container button{
+width:100%;
+padding:10px;
+background:#ff6b6b;
+border:none;
+color:white;
+font-size:16px;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.form-container button:hover{
+background:#ff4040;
+}
+
+/* Text Link */
+.form-container p{
+margin-top:15px;
+font-size:14px;
+}
+
+.form-container a{
+color:#ff6b6b;
+text-decoration:none;
+font-weight:bold;
+}
+
+.form-container a:hover{
+text-decoration:underline;
+}
+</style>
+</head>
+
+<body>
+    <header class="section-navbar">
+      <section class="top_txt">
+        <div class="head container">
+          <div class="head_txt">
+            <p>Free shipping, 30-day return or refund guarantee.</p>
+          </div>
+          <div class="sing_in_up">
+            <a href="signin.html">SIGN IN</a>
+            <a href="signup.html">SIGN UP</a>
+          </div>
+        </div>
+      </section>
+      <div class="container">
+        <div class="navbar-brand">
+          <a href="index.html">
+            <img
+              src="./images/log.png"
+              alt="thapa eCommerce logo"
+              class="logo"
+              width="80%"
+              height="auto"
+            />
+          </a>
+        </div>
+
+        <nav class="navbar">
+          <ul>
+            <li class="nav-item">
+              <a href="/" class="nav-link">Home</a>
+            </li>
+            <li class="nav-item">
+              <a href="about.html" class="nav-link">about</a>
+            </li>
+            <li class="nav-item">
+              <a href="products.html" class="nav-link">products</a>
+            </li>
+            <li class="nav-item">
+              <a href="contact.html" class="nav-link">contact</a>
+            </li>
+            <li class="nav-item">
+              <a
+                href="addToCart.html"
+                class="nav-link add-to-cart-button"
+                id="cartValue"
+              >
+                <i class="fa-solid fa-cart-shopping">0</i>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+<div class="form-container">
+<h2>Create Account</h2>
+
+<form id="signupForm">
+
+<input type="text" id="name" placeholder="Enter Name" required>
+
+<input type="email" id="email" placeholder="Enter Email" required>
+
+<input type="password" id="password" placeholder="Enter Password" required>
+
+<button type="submit">Sign Up</button>
+
+<p>Already have account? <a href="signin.html">Sign In</a></p>
+
+</form>
+</div>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+let user={
+name:name,
+email:email,
+password:password
+};
+
+localStorage.setItem("user",JSON.stringify(user));
+
+alert("Signup Successful");
+
+window.location.href="signin.html";
+
+});
+</script>
+
+</body>
+</html>
